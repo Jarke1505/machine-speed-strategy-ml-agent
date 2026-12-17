@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Machine-speed strategy — 60-second pitch</title>
+<style>
+:root {
+  --paper: #f3f0ea;
+  --ink: #1c1917;
+  --muted: #57534e;
+  --line: #e6e1d8;
+  --navy: #1e3a5f;
+  --teal: #0f5f5a;
+  --rust: #9a3412;
+  --card: #fffcf8;
+}
+* { box-sizing: border-box; }
+html, body { min-height: 100%; }
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font: 12.5px/1.35 "Segoe UI", "Helvetica Neue", sans-serif;
+}
+.screen {
+  height: 100vh;
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 10px 14px 8px;
+  display: grid;
+  grid-template-rows: auto auto auto auto minmax(0, 1fr) auto;
+  gap: 7px;
+}
+header, .thesis, .strip, .metrics, .board, .script, footer { min-height: 0; }
+header { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+.eyebrow {
+  margin: 0;
+  color: var(--teal);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+h1 { margin: 1px 0 0; font-size: 22px; letter-spacing: -0.03em; line-height: 1; }
+.badge {
+  border-radius: 999px;
+  padding: 4px 9px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  white-space: nowrap;
+}
+.badge.ok { background: #ffedd5; color: var(--rust); }
+.badge.stop { background: #fee2e2; color: #991b1b; }
+.thesis {
+  margin: 0;
+  padding: 7px 10px;
+  background: var(--navy);
+  color: #f8fafc;
+  border-radius: 10px;
+}
+.strip, .metrics, .board { display: grid; gap: 7px; }
+.strip { grid-template-columns: repeat(5, 1fr); }
+.step, .metric, .panel {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+}
+.step { padding: 6px 8px; }
+.step b { display: block; color: var(--navy); font-size: 10px; letter-spacing: 0.05em; }
+.step strong { display: block; font-size: 12px; }
+.step span { display: block; color: var(--muted); font-size: 11px; }
+.metrics { grid-template-columns: 1.1fr 1.15fr 0.8fr 0.9fr 1fr; }
+.metric { padding: 6px 8px; border-top: 3px solid var(--navy); }
+.metric.warn { border-top-color: #c2410c; background: #fff7ed; }
+.metric.good { border-top-color: var(--teal); }
+.metric .k { color: var(--muted); font-size: 10px; text-transform: uppercase; letter-spacing: 0.04em; }
+.metric .v { font-size: 18px; font-weight: 700; letter-spacing: -0.03em; line-height: 1.1; }
+.metric p { margin: 2px 0 0; color: var(--muted); font-size: 11px; }
+.board { grid-template-columns: 1.25fr 1fr 0.9fr 0.85fr; }
+.panel { padding: 8px 10px; border-top: 3px solid var(--line); overflow: hidden; }
+.panel.signal { border-top-color: var(--teal); }
+.panel.trade { border-top-color: var(--rust); }
+.panel.gov { border-top-color: var(--navy); }
+.panel.human { border-top-color: #b45309; }
+h2 { margin: 0 0 2px; font-size: 13px; }
+.kicker { margin: 0 0 6px; color: var(--muted); font-size: 11px; }
+.bar { display: grid; grid-template-columns: 78px 1fr 52px; gap: 6px; align-items: center; margin: 3px 0; }
+.bar .name { font-weight: 650; text-transform: capitalize; }
+.track { height: 8px; background: #efeae2; border-radius: 99px; overflow: hidden; }
+.track i { display: block; height: 100%; background: #1d4e89; border-radius: 99px; position: relative; }
+.track i b {
+  display: block; height: 100%; background: #c2410c; border-radius: 99px 0 0 99px;
+}
+.meta { color: var(--muted); font-size: 11px; text-align: right; }
+ul { margin: 0; padding-left: 16px; }
+li { margin: 3px 0; }
+.pill {
+  display: inline-block;
+  margin: 0 4px 4px 0;
+  border-radius: 999px;
+  padding: 2px 7px;
+  font-size: 11px;
+  font-weight: 700;
+}
+.pill.now { background: #ffedd5; color: var(--rust); }
+.pill.wait { background: #f5f5f4; color: #44403c; }
+.meter { height: 8px; background: #efeae2; border-radius: 99px; margin: 6px 0 2px; }
+.meter i { display: block; height: 100%; min-width: 4px; background: var(--teal); border-radius: 99px; width: 4%; }
+.sign { display: flex; gap: 4px; flex-wrap: wrap; margin-top: 4px; }
+.sign span {
+  border: 1px dashed #d6d3d1;
+  border-radius: 999px;
+  padding: 2px 7px;
+  color: var(--muted);
+  font-size: 11px;
+}
+.script {
+  background: #142233;
+  color: #f8fafc;
+  border-radius: 10px;
+  padding: 7px 10px;
+}
+.toolbar { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.script h2 { color: #f8fafc; margin: 0; font-size: 12px; }
+.script p { margin: 4px 0 0; font-size: 12.5px; line-height: 1.35; }
+button {
+  background: transparent;
+  color: #e2e8f0;
+  border: 1px solid #64748b;
+  border-radius: 999px;
+  padding: 2px 8px;
+  font-size: 11px;
+  cursor: pointer;
+}
+.slides {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 4px 14px 22px;
+}
+.slides-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+.slides h2 { margin: 0; font-size: 16px; }
+.switch { display: flex; flex-wrap: wrap; gap: 4px; align-items: center; }
+.switch button {
+  color: var(--ink);
+  background: var(--card);
+  border-color: #d6d3d1;
+}
+.switch button[aria-current="true"] {
+  background: var(--navy);
+  color: #fff;
+  border-color: var(--navy);
+}
+.deck {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+.slide {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-top: 3px solid var(--navy);
+  border-radius: 10px;
+  padding: 10px 12px 12px;
+  opacity: 0.72;
+}
+.slide.active {
+  opacity: 1;
+  border-color: var(--navy);
+  box-shadow: 0 8px 18px rgba(30, 58, 95, 0.08);
+}
+.slide .num {
+  color: var(--teal);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+}
+.slide h3 { margin: 2px 0 6px; font-size: 14px; letter-spacing: -0.02em; }
+.slide li { font-size: 12.5px; }
+footer { color: var(--muted); font-size: 10px; padding: 0 14px 16px; max-width: 1280px; margin: 0 auto; }
+@media (max-width: 1100px), (max-height: 680px) {
+  .screen { height: auto; display: block; }
+  .strip, .metrics, .board, .script { margin-top: 7px; }
+}
+@media (max-width: 900px) {
+  .strip, .metrics, .board, .deck { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+<section class="screen">
+  <header>
+    <div>
+      <p class="eyebrow">Inspired by Leading at machine speed · RELEX</p>
+      <h1>Machine-speed strategy</h1>
+    </div>
+    <div class="badge ok">PENDING_HUMAN_APPROVAL</div>
+  </header>
+  <p class="thesis">Move from the next slide cycle to a same-run draft: ML ranks new signals, a narrow agent proposes, guardrails and a spend cap block unvetted drift, and a person still signs before strategy changes.</p>
+  <section class="strip" aria-label="End-to-end process"><article class="step"><b>01</b><strong>Incoming signals</strong><span>Unlabeled notes from support, Slack, meetings, and metrics.</span></article><article class="step"><b>02</b><strong>ML detection</strong><span>History trains the baseline. The new batch is scored and aggregated.</span></article><article class="step"><b>03</b><strong>Scoped agent</strong><span>One draft. It cites predicted clusters and cannot approve itself.</span></article><article class="step"><b>04</b><strong>Guardrails and FinOps</strong><span>Safety, least privilege, human approval, audit, and the budget cap.</span></article><article class="step"><b>05</b><strong>Human sign-off</strong><span>The decision and the audit trail. Nothing is applied before that.</span></article></section>
+  <section class="metrics" aria-label="Key metrics"><article class="metric good"><div class="k">Category F1</div><div class="v">0.4611</div><p>Holdout accuracy 0.4167. Points the queue.</p></article><article class="metric warn"><div class="k">Urgency F1</div><div class="v">0.2037</div><p>F1 0.2037 is a triage cue, not ground truth.</p></article><article class="metric"><div class="k">New signals</div><div class="v">18</div><p>12 of 18 predicted high urgency.</p></article><article class="metric good"><div class="k">Guardrails</div><div class="v">1.00</div><p>PASS · 4/4 checks. Stops drift.</p></article><article class="metric good"><div class="k">FinOps</div><div class="v">$0.003228</div><p>3228 tokens · cap $1.00 · inside.</p></article></section>
+  <section class="board">
+    <article class="panel signal">
+      <h2>Signal and ML</h2>
+      <p class="kicker">Labeled history was led by reliability (10). The new ML-predicted batch is led by security (6). Basis: ml_predictions_on_new_signals. Mode: offline.</p>
+      <div class='bar'><span class='name'>security</span><span class='track'><i style='width:100%'><b style='width:100%'></b></i></span><span class='meta'>6/6</span></div><div class='bar'><span class='name'>onboarding</span><span class='track'><i style='width:83%'><b style='width:60%'></b></i></span><span class='meta'>3/5</span></div><div class='bar'><span class='name'>performance</span><span class='track'><i style='width:50%'><b style='width:67%'></b></i></span><span class='meta'>2/3</span></div><div class='bar'><span class='name'>reliability</span><span class='track'><i style='width:33%'><b style='width:50%'></b></i></span><span class='meta'>1/2</span></div><div class='bar'><span class='name'>feature</span><span class='track'><i style='width:33%'><b style='width:0%'></b></i></span><span class='meta'>0/2</span></div>
+    </article>
+    <article class="panel trade">
+      <h2>Business trade-offs</h2>
+      <p class="kicker">Value is a faster cycle without an unvetted strategy change.</p>
+      <ul>
+        <li><b>Speed vs risk.</b> Review access and activation now. Do not spend the same week rushing the roadmap.</li>
+        <li><b>Cost vs coverage.</b> Staff the predicted clusters only. No new source cleared the anomaly rule, so skip a blanket queue program.</li>
+        <li><b>Model vs action.</b> Category F1 0.4611 chooses the queue. Urgency F1 0.2037 is a triage cue, not severity.</li>
+      </ul>
+    </article>
+    <article class="panel gov">
+      <h2>Governance and cost</h2>
+      <p class="kicker">Same-run draft, hard stop on drift, spend capped.</p>
+      <ul>
+        <li>Guardrails 1.00 · PASS · 4/4.</li>
+        <li>Least privilege: read strategy and aggregates only. No production write. No self-approval.</li>
+        <li>FinOps 3228 tokens · $0.003228 of $1.00 cap.</li>
+      </ul>
+      <div class="meter" title="Share of the budget cap"><i></i></div>
+      <p class="kicker">Spend stays inside the cap. A failed check blocks the draft before sign-off.</p>
+    </article>
+    <article class="panel human">
+      <h2>Human decision</h2>
+      <p class="kicker">The owner signs. The agent does not.</p>
+      <span class='pill now'>Review security 6/6</span><span class='pill now'>Review onboarding 3/5</span><span class='pill wait'>Hold performance 2/3</span><span class='pill wait'>Hold reliability 1/2</span><span class='pill wait'>Hold feature 0/2</span>
+      <div class="sign">
+        <span>Accept</span><span>Accept with edits</span><span>Reject</span>
+      </div>
+      <p class="kicker">Name and date stay blank until a person writes them. Status remains pending.</p>
+    </article>
+  </section>
+  <section class="script">
+    <div class="toolbar">
+      <h2>60-second pitch</h2>
+      <button type="button" id="lang-toggle" aria-pressed="false">Show Finnish</button>
+    </div>
+    <p id="pitch-en">In one minute: strategy no longer waits on the next deck. It lives in a file. We train on 45 labeled signals, then score 18 new unlabeled ones in the same run. Category holdout F1 is 0.4611, enough to point the queue. Urgency F1 is 0.2037, so a high score is a triage cue, not ground truth. The lead moves from reliability (10) to security (6), with 12 of 18 predicted high urgency. Review security, onboarding this week. Hold performance, reliability, feature, including any roadmap rush. Guardrails score 1.00 (4/4). Estimated spend is $0.003228 against a $1.00 cap. The draft stays PENDING_HUMAN_APPROVAL: faster response, no unvetted drift, spend capped, and the owner still decides.</p>
+    <p id="pitch-fi" hidden>Minuutissa: strategia ei odota seuraavaa esitystä. Se elää tiedostossa. Koulutamme 45 merkityllä signaalilla ja pisteytämme 18 uutta merkitsemätöntä samassa ajossa. Kategorian holdout-F1 on 0.4611: riittävä ohjaamaan jonoa. Kiireellisyyden F1 on 0.2037, joten korkea pistemäärä on jonon vihje, ei totuus. Johto siirtyy kohteesta reliability (10) kohteeseen security (6); 12/18 on ennustettu kiireelliseksi. Käsittele tällä viikolla: security, onboarding. Pidä tauolla: performance, reliability, feature, myös roadmapin kiirehtiminen. Guardrails 1.00 (4/4). Arvioitu kulu $0.003228 katosta $1.00. Luonnos pysyy tilassa PENDING_HUMAN_APPROVAL: nopeampi vaste, ei tarkastamatonta ajautumista, kulukatto, ja omistaja päättää.</p>
+  </section>
+</section>
+<section class="slides" aria-label="Business slides"><div class="slides-head"><h2>Business slides</h2><div class="switch"><button type="button" id="slide-prev">Prev</button><button type="button" data-slide="0" data-label="Business Value &amp; Speed" aria-current="true">Business Value &amp; Speed</button><button type="button" data-slide="1" data-label="ML Triage &amp; Governed Agent" aria-current="false">ML Triage &amp; Governed Agent</button><button type="button" data-slide="2" data-label="Action Queue vs. Hold" aria-current="false">Action Queue vs. Hold</button><button type="button" id="slide-next">Next</button><span id="slide-label">Business Value &amp; Speed</span></div></div><div class="deck"><article class="slide active" id="slide-1"><h3>Business Value &amp; Speed</h3><ul><li>Shorten the path from live customer and operational signals to leadership review. 18 new signals are scored in the same run as the draft, so the response does not wait for the next deck cycle.</li><li>Prevent unvetted strategy drift. The agent proposes and cannot approve. Disposition stays PENDING_HUMAN_APPROVAL until an owner signs.</li><li>Cap spend with FinOps. This run is 3228 estimated tokens and $0.003228, inside a $1.00 cap.</li><li>Keep ownership human. The sign-off line stays blank until a named person writes it.</li></ul></article><article class="slide" id="slide-2"><h3>ML Triage &amp; Governed Agent</h3><ul><li>ML ranks and aggregates the incoming batch. Trained on 45 labeled signals, category F1 0.4611 points the queue from reliability (10) to security (6).</li><li>Weak urgency stays a review-queue cue, not ground truth. Urgency F1 is 0.2037. 12 of 18 rows are flagged so a person knows what to read first.</li><li>A narrowly scoped agent drafts one proposal from those aggregates. Guardrails score 1.00 (4/4), the audit log records the run, and approval stays human.</li></ul></article><article class="slide" id="slide-3"><h3>Action Queue vs. Hold</h3><ul><li>Queue for human review now: security, onboarding. Those predicted clusters cleared the bar.</li><li>Hold performance, reliability, feature. Do not accelerate the roadmap, do not expand into unverified channels, and do not rewrite published goals. No new source cleared the anomaly rule.</li><li>Disposition stays PENDING_HUMAN_APPROVAL until a person accepts, edits, or rejects the draft.</li></ul></article></div></section>
+<footer>
+    Live figures from audit_log.json (loaded),
+    proposed_strategy.md (pending marker found),
+    executive_brief.md (loaded).
+    Open this file in a browser. No server required.
+</footer>
+<script>
+const button = document.getElementById("lang-toggle");
+const finnish = document.getElementById("pitch-fi");
+const english = document.getElementById("pitch-en");
+button.addEventListener("click", () => {
+  const showFinnish = finnish.hidden;
+  finnish.hidden = !showFinnish;
+  english.hidden = showFinnish;
+  button.textContent = showFinnish ? "Show English" : "Show Finnish";
+  button.setAttribute("aria-pressed", showFinnish ? "true" : "false");
+});
+const cards = Array.from(document.querySelectorAll(".slide"));
+const dots = Array.from(document.querySelectorAll("[data-slide]"));
+const label = document.getElementById("slide-label");
+function showSlide(next) {
+  const index = (next + cards.length) % cards.length;
+  cards.forEach((card, i) => card.classList.toggle("active", i === index));
+  dots.forEach((dot, i) => dot.setAttribute("aria-current", i === index ? "true" : "false"));
+  if (label) label.textContent = dots[index].dataset.label || dots[index].textContent;
+}
+document.getElementById("slide-prev").addEventListener("click", () => {
+  const current = cards.findIndex((card) => card.classList.contains("active"));
+  showSlide(current - 1);
+});
+document.getElementById("slide-next").addEventListener("click", () => {
+  const current = cards.findIndex((card) => card.classList.contains("active"));
+  showSlide(current + 1);
+});
+dots.forEach((dot) => dot.addEventListener("click", () => showSlide(Number(dot.dataset.slide))));
+</script>
+</body>
+</html>

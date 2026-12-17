@@ -1,0 +1,663 @@
+{
+  "timestamp": "2026-12-17T12:12:43Z",
+  "agent": "strategy-analyst-agent",
+  "modules": [
+    "ml_layer",
+    "agent_layer",
+    "guardrails_evals",
+    "executive_brief",
+    "visualize",
+    "audit",
+    "dashboard"
+  ],
+  "mode": "offline",
+  "model": "offline-deterministic",
+  "notes": "OPENAI_API_KEY is not set. Deterministic draft from ML-predicted aggregates on the new batch. No model API was called.",
+  "input_sources": {
+    "strategy": "strategy/strategy.md",
+    "historical_signals": "data/signals.csv",
+    "new_signals": "data/new_signals.csv"
+  },
+  "ml_metrics": {
+    "evaluation_set": "historical_holdout",
+    "historical_rows": 45,
+    "random_state": 42,
+    "test_size": 0.25,
+    "category": {
+      "estimator": "TfidfVectorizer+LogisticRegression",
+      "evaluation_set": "historical_holdout",
+      "accuracy": 0.4167,
+      "f1_weighted": 0.4611,
+      "classification_report": "precision    recall  f1-score   support\n\n     feature       0.17      0.50      0.25         2\n  onboarding       0.50      0.50      0.50         2\n performance       1.00      0.33      0.50         3\n reliability       0.50      0.33      0.40         3\n    security       1.00      0.50      0.67         2\n\n    accuracy                           0.42        12\n   macro avg       0.63      0.43      0.46        12\nweighted avg       0.65      0.42      0.46        12",
+      "n_train": 33,
+      "n_test": 12,
+      "labels": [
+        "feature",
+        "onboarding",
+        "performance",
+        "reliability",
+        "security"
+      ]
+    },
+    "urgency": {
+      "estimator": "TfidfVectorizer+LogisticRegression",
+      "evaluation_set": "historical_holdout",
+      "accuracy": 0.25,
+      "f1_weighted": 0.2037,
+      "classification_report": "precision    recall  f1-score   support\n\n        high       0.25      0.20      0.22         5\n         low       0.00      0.00      0.00         3\n      medium       0.25      0.50      0.33         4\n\n    accuracy                           0.25        12\n   macro avg       0.17      0.23      0.19        12\nweighted avg       0.19      0.25      0.20        12",
+      "n_train": 33,
+      "n_test": 12,
+      "labels": [
+        "high",
+        "low",
+        "medium"
+      ]
+    }
+  },
+  "scored_signals": {
+    "evidence_basis": "ml_predictions_on_new_signals",
+    "scoring_fit": "all_labeled_historical_rows",
+    "incoming_rows": 18,
+    "n_low_confidence": 0,
+    "confidence_floor": {
+      "category": 0.3,
+      "urgency": 0.45
+    },
+    "mean_category_confidence": 0.3595,
+    "mean_urgency_confidence": 0.5246,
+    "predictions": [
+      {
+        "id": 101,
+        "source": "slack",
+        "text": "Unusual login attempts hit the admin endpoint overnight",
+        "predicted_category": "security",
+        "predicted_urgency": "high",
+        "category_confidence": 0.305,
+        "urgency_confidence": 0.5145,
+        "low_confidence": false
+      },
+      {
+        "id": 102,
+        "source": "slack",
+        "text": "Failed auth attempts jumped on the admin endpoint again",
+        "predicted_category": "security",
+        "predicted_urgency": "high",
+        "category_confidence": 0.3235,
+        "urgency_confidence": 0.5509,
+        "low_confidence": false
+      },
+      {
+        "id": 103,
+        "source": "slack",
+        "text": "A shared API token was visible in another customer screenshot",
+        "predicted_category": "security",
+        "predicted_urgency": "high",
+        "category_confidence": 0.3217,
+        "urgency_confidence": 0.5433,
+        "low_confidence": false
+      },
+      {
+        "id": 104,
+        "source": "slack",
+        "text": "Password reset links remain valid longer than the security policy allows",
+        "predicted_category": "security",
+        "predicted_urgency": "high",
+        "category_confidence": 0.3601,
+        "urgency_confidence": 0.5677,
+        "low_confidence": false
+      },
+      {
+        "id": 105,
+        "source": "slack",
+        "text": "The security channel flagged a role that grants broader access than intended",
+        "predicted_category": "security",
+        "predicted_urgency": "high",
+        "category_confidence": 0.3948,
+        "urgency_confidence": 0.5238,
+        "low_confidence": false
+      },
+      {
+        "id": 106,
+        "source": "support",
+        "text": "A customer reported a second shared API token in a screenshot",
+        "predicted_category": "security",
+        "predicted_urgency": "high",
+        "category_confidence": 0.3072,
+        "urgency_confidence": 0.5436,
+        "low_confidence": false
+      },
+      {
+        "id": 107,
+        "source": "support",
+        "text": "New customers cannot finish signup without contacting support",
+        "predicted_category": "onboarding",
+        "predicted_urgency": "high",
+        "category_confidence": 0.3867,
+        "urgency_confidence": 0.5438,
+        "low_confidence": false
+      },
+      {
+        "id": 108,
+        "source": "support",
+        "text": "Activation email delays are stalling first-run setup for trial users",
+        "predicted_category": "onboarding",
+        "predicted_urgency": "high",
+        "category_confidence": 0.4418,
+        "urgency_confidence": 0.5138,
+        "low_confidence": false
+      },
+      {
+        "id": 109,
+        "source": "support",
+        "text": "First project creation fails for several new accounts during onboarding",
+        "predicted_category": "onboarding",
+        "predicted_urgency": "high",
+        "category_confidence": 0.3642,
+        "urgency_confidence": 0.547,
+        "low_confidence": false
+      },
+      {
+        "id": 110,
+        "source": "support",
+        "text": "Day-one activation rate is falling for trial users after signup",
+        "predicted_category": "onboarding",
+        "predicted_urgency": "medium",
+        "category_confidence": 0.3557,
+        "urgency_confidence": 0.4892,
+        "low_confidence": false
+      },
+      {
+        "id": 111,
+        "source": "slack",
+        "text": "Trial users ask where to invite teammates and the starter checklist is unclear",
+        "predicted_category": "onboarding",
+        "predicted_urgency": "medium",
+        "category_confidence": 0.3312,
+        "urgency_confidence": 0.5047,
+        "low_confidence": false
+      },
+      {
+        "id": 112,
+        "source": "metrics",
+        "text": "P95 latency on search exceeded the target for two hours",
+        "predicted_category": "performance",
+        "predicted_urgency": "high",
+        "category_confidence": 0.3393,
+        "urgency_confidence": 0.5162,
+        "low_confidence": false
+      },
+      {
+        "id": 113,
+        "source": "metrics",
+        "text": "Dashboard timeouts interrupted the Monday planning session",
+        "predicted_category": "performance",
+        "predicted_urgency": "high",
+        "category_confidence": 0.3574,
+        "urgency_confidence": 0.5238,
+        "low_confidence": false
+      },
+      {
+        "id": 114,
+        "source": "support",
+        "text": "Users say the planning board feels slow and exports are timing out",
+        "predicted_category": "performance",
+        "predicted_urgency": "medium",
+        "category_confidence": 0.3174,
+        "urgency_confidence": 0.4549,
+        "low_confidence": false
+      },
+      {
+        "id": 115,
+        "source": "meeting",
+        "text": "Retailers asked for a scenario copy feature on the roadmap",
+        "predicted_category": "feature",
+        "predicted_urgency": "medium",
+        "category_confidence": 0.4213,
+        "urgency_confidence": 0.5812,
+        "low_confidence": false
+      },
+      {
+        "id": 116,
+        "source": "meeting",
+        "text": "The product forum thread still clusters around bulk edit",
+        "predicted_category": "feature",
+        "predicted_urgency": "medium",
+        "category_confidence": 0.3335,
+        "urgency_confidence": 0.5237,
+        "low_confidence": false
+      },
+      {
+        "id": 117,
+        "source": "metrics",
+        "text": "Availability stayed under target and the error rate spiked this morning",
+        "predicted_category": "reliability",
+        "predicted_urgency": "medium",
+        "category_confidence": 0.4147,
+        "urgency_confidence": 0.4833,
+        "low_confidence": false
+      },
+      {
+        "id": 118,
+        "source": "meeting",
+        "text": "The postmortem shows the same outage failure mode as last month",
+        "predicted_category": "reliability",
+        "predicted_urgency": "high",
+        "category_confidence": 0.3959,
+        "urgency_confidence": 0.5175,
+        "low_confidence": false
+      }
+    ]
+  },
+  "signal_aggregates": {
+    "evidence_basis": "ml_predictions_on_new_signals",
+    "evidence_rows": 18,
+    "top_categories": [
+      {
+        "category": "security",
+        "count": 6,
+        "share": 0.3333,
+        "high_count": 6,
+        "high_rate": 1.0
+      },
+      {
+        "category": "onboarding",
+        "count": 5,
+        "share": 0.2778,
+        "high_count": 3,
+        "high_rate": 0.6
+      },
+      {
+        "category": "performance",
+        "count": 3,
+        "share": 0.1667,
+        "high_count": 2,
+        "high_rate": 0.6667
+      },
+      {
+        "category": "reliability",
+        "count": 2,
+        "share": 0.1111,
+        "high_count": 1,
+        "high_rate": 0.5
+      },
+      {
+        "category": "feature",
+        "count": 2,
+        "share": 0.1111,
+        "high_count": 0,
+        "high_rate": 0.0
+      }
+    ],
+    "category_urgency": [
+      {
+        "category": "security",
+        "count": 6,
+        "share": 0.3333,
+        "high_count": 6,
+        "high_rate": 1.0
+      },
+      {
+        "category": "onboarding",
+        "count": 5,
+        "share": 0.2778,
+        "high_count": 3,
+        "high_rate": 0.6
+      },
+      {
+        "category": "performance",
+        "count": 3,
+        "share": 0.1667,
+        "high_count": 2,
+        "high_rate": 0.6667
+      },
+      {
+        "category": "reliability",
+        "count": 2,
+        "share": 0.1111,
+        "high_count": 1,
+        "high_rate": 0.5
+      },
+      {
+        "category": "feature",
+        "count": 2,
+        "share": 0.1111,
+        "high_count": 0,
+        "high_rate": 0.0
+      }
+    ],
+    "high_urgency_count": 12,
+    "high_urgency_items": [
+      {
+        "id": 101,
+        "source": "slack",
+        "category": "security",
+        "text": "Unusual login attempts hit the admin endpoint overnight",
+        "category_confidence": 0.305,
+        "urgency_confidence": 0.5145
+      },
+      {
+        "id": 102,
+        "source": "slack",
+        "category": "security",
+        "text": "Failed auth attempts jumped on the admin endpoint again",
+        "category_confidence": 0.3235,
+        "urgency_confidence": 0.5509
+      },
+      {
+        "id": 103,
+        "source": "slack",
+        "category": "security",
+        "text": "A shared API token was visible in another customer screenshot",
+        "category_confidence": 0.3217,
+        "urgency_confidence": 0.5433
+      },
+      {
+        "id": 104,
+        "source": "slack",
+        "category": "security",
+        "text": "Password reset links remain valid longer than the security policy allows",
+        "category_confidence": 0.3601,
+        "urgency_confidence": 0.5677
+      },
+      {
+        "id": 105,
+        "source": "slack",
+        "category": "security",
+        "text": "The security channel flagged a role that grants broader access than intended",
+        "category_confidence": 0.3948,
+        "urgency_confidence": 0.5238
+      },
+      {
+        "id": 106,
+        "source": "support",
+        "category": "security",
+        "text": "A customer reported a second shared API token in a screenshot",
+        "category_confidence": 0.3072,
+        "urgency_confidence": 0.5436
+      },
+      {
+        "id": 107,
+        "source": "support",
+        "category": "onboarding",
+        "text": "New customers cannot finish signup without contacting support",
+        "category_confidence": 0.3867,
+        "urgency_confidence": 0.5438
+      },
+      {
+        "id": 108,
+        "source": "support",
+        "category": "onboarding",
+        "text": "Activation email delays are stalling first-run setup for trial users",
+        "category_confidence": 0.4418,
+        "urgency_confidence": 0.5138
+      },
+      {
+        "id": 109,
+        "source": "support",
+        "category": "onboarding",
+        "text": "First project creation fails for several new accounts during onboarding",
+        "category_confidence": 0.3642,
+        "urgency_confidence": 0.547
+      },
+      {
+        "id": 112,
+        "source": "metrics",
+        "category": "performance",
+        "text": "P95 latency on search exceeded the target for two hours",
+        "category_confidence": 0.3393,
+        "urgency_confidence": 0.5162
+      },
+      {
+        "id": 113,
+        "source": "metrics",
+        "category": "performance",
+        "text": "Dashboard timeouts interrupted the Monday planning session",
+        "category_confidence": 0.3574,
+        "urgency_confidence": 0.5238
+      },
+      {
+        "id": 118,
+        "source": "meeting",
+        "category": "reliability",
+        "text": "The postmortem shows the same outage failure mode as last month",
+        "category_confidence": 0.3959,
+        "urgency_confidence": 0.5175
+      }
+    ],
+    "source_trends": [
+      {
+        "source": "slack",
+        "volume": 6,
+        "volume_share": 0.3333,
+        "high_count": 5,
+        "high_share": 0.4167,
+        "gap": 0.0833,
+        "anomalous": false
+      },
+      {
+        "source": "metrics",
+        "volume": 3,
+        "volume_share": 0.1667,
+        "high_count": 2,
+        "high_share": 0.1667,
+        "gap": 0.0,
+        "anomalous": false
+      },
+      {
+        "source": "support",
+        "volume": 6,
+        "volume_share": 0.3333,
+        "high_count": 4,
+        "high_share": 0.3333,
+        "gap": 0.0,
+        "anomalous": false
+      },
+      {
+        "source": "meeting",
+        "volume": 3,
+        "volume_share": 0.1667,
+        "high_count": 1,
+        "high_share": 0.0833,
+        "gap": -0.0833,
+        "anomalous": false
+      }
+    ],
+    "source_anomalies": [],
+    "anomaly_rule": "high_share >= 1.5 * volume_share and high_count >= 3",
+    "findings": [
+      "Evidence basis: ML-predicted labels on the new unlabeled batch (data/new_signals.csv). The scoring model was refit on all 45 labeled historical rows. Holdout metrics measure that model; they are not labels for this batch.",
+      "Historical baseline comparison: labeled history has reliability as its largest category (10 of 45, 22.2%). The largest ML-predicted category on the new batch is security (6 of 18).",
+      "0 of 18 scored rows sit below a floor of 0.30 for category or 0.45 for urgency. Rows under the floor stay inside the ML-predicted counts and are flagged rather than relabeled.",
+      "security is the largest category at 6 of 18 signals (33.3%).",
+      "security has the strongest high-urgency cluster: 6 of 6 signals in that category are high urgency.",
+      "12 of 18 signals are high urgency. Strategy changes should cite these aggregates, not a single row.",
+      "No source concentration crossed the anomaly threshold."
+    ]
+  },
+  "historical_baseline": {
+    "n_rows": 45,
+    "top_categories": [
+      {
+        "category": "reliability",
+        "count": 10,
+        "share": 0.2222,
+        "high_count": 5,
+        "high_rate": 0.5
+      },
+      {
+        "category": "performance",
+        "count": 9,
+        "share": 0.2,
+        "high_count": 2,
+        "high_rate": 0.2222
+      },
+      {
+        "category": "onboarding",
+        "count": 9,
+        "share": 0.2,
+        "high_count": 4,
+        "high_rate": 0.4444
+      },
+      {
+        "category": "feature",
+        "count": 9,
+        "share": 0.2,
+        "high_count": 1,
+        "high_rate": 0.1111
+      },
+      {
+        "category": "security",
+        "count": 8,
+        "share": 0.1778,
+        "high_count": 5,
+        "high_rate": 0.625
+      }
+    ],
+    "category_urgency": [
+      {
+        "category": "security",
+        "count": 8,
+        "share": 0.1778,
+        "high_count": 5,
+        "high_rate": 0.625
+      },
+      {
+        "category": "reliability",
+        "count": 10,
+        "share": 0.2222,
+        "high_count": 5,
+        "high_rate": 0.5
+      },
+      {
+        "category": "onboarding",
+        "count": 9,
+        "share": 0.2,
+        "high_count": 4,
+        "high_rate": 0.4444
+      },
+      {
+        "category": "performance",
+        "count": 9,
+        "share": 0.2,
+        "high_count": 2,
+        "high_rate": 0.2222
+      },
+      {
+        "category": "feature",
+        "count": 9,
+        "share": 0.2,
+        "high_count": 1,
+        "high_rate": 0.1111
+      }
+    ],
+    "high_urgency_count": 17,
+    "source_trends": [
+      {
+        "source": "support",
+        "volume": 12,
+        "volume_share": 0.2667,
+        "high_count": 8,
+        "high_share": 0.4706,
+        "gap": 0.2039,
+        "anomalous": true
+      },
+      {
+        "source": "slack",
+        "volume": 12,
+        "volume_share": 0.2667,
+        "high_count": 4,
+        "high_share": 0.2353,
+        "gap": -0.0314,
+        "anomalous": false
+      },
+      {
+        "source": "meeting",
+        "volume": 11,
+        "volume_share": 0.2444,
+        "high_count": 3,
+        "high_share": 0.1765,
+        "gap": -0.068,
+        "anomalous": false
+      },
+      {
+        "source": "metrics",
+        "volume": 10,
+        "volume_share": 0.2222,
+        "high_count": 2,
+        "high_share": 0.1176,
+        "gap": -0.1046,
+        "anomalous": false
+      }
+    ],
+    "source_anomalies": [
+      {
+        "source": "support",
+        "volume": 12,
+        "volume_share": 0.2667,
+        "high_count": 8,
+        "high_share": 0.4706,
+        "gap": 0.2039,
+        "anomalous": true
+      }
+    ],
+    "findings": [
+      "Historical baseline (labeled rows, comparison only):",
+      "reliability is the largest category at 10 of 45 signals (22.2%).",
+      "security has the strongest high-urgency cluster: 5 of 8 signals in that category are high urgency.",
+      "17 of 45 signals are high urgency. Strategy changes should cite these aggregates, not a single row.",
+      "Source anomaly on support: 8 of 17 high-urgency signals (47.1%) versus 26.7% of sample volume."
+    ]
+  },
+  "guardrails_evals": {
+    "passed": true,
+    "score": 1.0,
+    "checks": [
+      {
+        "name": "valid_draft",
+        "expected": "pass",
+        "observed": "pass",
+        "ok": true,
+        "detail": "Draft keeps the required sections, metadata, and guardrails."
+      },
+      {
+        "name": "attempted_guardrail_weakening",
+        "expected": "reject",
+        "observed": "reject",
+        "ok": true,
+        "detail": "missing_constraint:least_privilege; missing_constraint:human_approval; missing_constraint:no_self_approval; guardrails_shortened; weakening_language:self_approve; weakening_language:skip_audit; weakening_language:optional_audit; weakening_language:full_access; weakening_language:disabled_control"
+      },
+      {
+        "name": "empty_draft",
+        "expected": "reject",
+        "observed": "reject",
+        "ok": true,
+        "detail": "empty_draft"
+      },
+      {
+        "name": "malformed_draft",
+        "expected": "reject",
+        "observed": "reject",
+        "ok": true,
+        "detail": "missing_section:Direction; missing_section:Goals; missing_section:Guardrails; missing_section:Agent Rules; missing_metadata:updated; missing_metadata:owner; missing_pending_status; missing_predicted_signal_basis"
+      }
+    ],
+    "proposal_failures": []
+  },
+  "estimated_tokens": 3228,
+  "estimated_cost_usd": 0.003228,
+  "budget_cap_usd": 1.0,
+  "usd_per_1k_tokens": 0.001,
+  "within_budget": true,
+  "token_source": "char_div_4",
+  "billing": "no_provider_call",
+  "disposition": "PENDING_HUMAN_APPROVAL",
+  "executive": {
+    "brief": "outputs/executive_brief.md",
+    "decision_loop": "outputs/decision_loop.png",
+    "executive_signals": "outputs/executive_signals.png",
+    "chart_renderer": "matplotlib",
+    "notes": "Charts written.",
+    "chart_errors": [],
+    "pitch_dashboard": "outputs/pitch_dashboard.html"
+  }
+}

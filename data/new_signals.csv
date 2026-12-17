@@ -1,0 +1,19 @@
+id,source,text
+101,slack,Unusual login attempts hit the admin endpoint overnight
+102,slack,Failed auth attempts jumped on the admin endpoint again
+103,slack,A shared API token was visible in another customer screenshot
+104,slack,Password reset links remain valid longer than the security policy allows
+105,slack,The security channel flagged a role that grants broader access than intended
+106,support,A customer reported a second shared API token in a screenshot
+107,support,New customers cannot finish signup without contacting support
+108,support,Activation email delays are stalling first-run setup for trial users
+109,support,First project creation fails for several new accounts during onboarding
+110,support,Day-one activation rate is falling for trial users after signup
+111,slack,Trial users ask where to invite teammates and the starter checklist is unclear
+112,metrics,P95 latency on search exceeded the target for two hours
+113,metrics,Dashboard timeouts interrupted the Monday planning session
+114,support,Users say the planning board feels slow and exports are timing out
+115,meeting,Retailers asked for a scenario copy feature on the roadmap
+116,meeting,The product forum thread still clusters around bulk edit
+117,metrics,Availability stayed under target and the error rate spiked this morning
+118,meeting,The postmortem shows the same outage failure mode as last month

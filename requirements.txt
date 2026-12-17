@@ -1,0 +1,5 @@
+pandas
+numpy
+scikit-learn
+# openai is optional and unused. When OPENAI_API_KEY is set, the agent calls the
+# chat completions API with the standard-library HTTP client.

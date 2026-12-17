@@ -1,0 +1,46 @@
+id,source,text,category,urgency
+1,support,Checkout outage blocked payments for twelve minutes during peak,reliability,high
+2,support,API error rate spiked after the deploy and customer pages failed,reliability,high
+3,slack,The incident channel reported repeated server errors on the order service,reliability,high
+4,metrics,Availability stayed under target for part of the morning,reliability,medium
+5,meeting,The team reviewed last week's downtime and the customer impact,reliability,medium
+6,support,The sync worker crashed repeatedly overnight,reliability,high
+7,slack,A user mentioned a brief blip that recovered on its own,reliability,low
+8,metrics,Error budget burn is ahead of the quarterly plan,reliability,medium
+9,meeting,The postmortem shows the same failure mode as last month,reliability,high
+10,support,One store saw a short retry storm that healed itself,reliability,low
+11,slack,New customers cannot finish signup without contacting support,onboarding,high
+12,support,Activation email delays are stalling first-run setup,onboarding,high
+13,meeting,Success managers say onboarding calls are dominated by setup confusion,onboarding,high
+14,slack,Trial users ask where to invite teammates after signup,onboarding,medium
+15,support,First project creation fails for several new accounts,onboarding,high
+16,metrics,Day-one activation rate fell for the third straight week,onboarding,medium
+17,meeting,Workshop notes suggest a shorter starter checklist,onboarding,low
+18,slack,A champion asked for a clearer empty-state explanation,onboarding,low
+19,metrics,Tutorial completion is flat versus last month,onboarding,low
+20,metrics,P95 latency on search exceeded the target for two hours,performance,high
+21,support,Dashboard timeouts interrupted Monday planning sessions,performance,high
+22,slack,Users say the planning board feels slow with large plans,performance,medium
+23,metrics,Forecast job throughput is below last week's baseline,performance,medium
+24,meeting,Engineering flagged a regression in cache hit rate,performance,medium
+25,support,One region reported slightly slower exports,performance,low
+26,metrics,Worker pool CPU is elevated but still within headroom,performance,low
+27,slack,A planner asked why scenario compare takes so long,performance,medium
+28,meeting,The load test shows the pricing page misses its latency goal,performance,medium
+29,support,A customer reported a shared API token visible in a screenshot,security,high
+30,slack,The security channel flagged an unusual login pattern overnight,security,high
+31,metrics,Failed auth attempts jumped on the admin endpoint,security,high
+32,meeting,Review found a role that grants broader access than intended,security,high
+33,support,Password reset links remain valid longer than policy allows,security,high
+34,slack,A teammate asked whether vendor access is broader than the role needs,security,medium
+35,metrics,A routine scan found no new critical vulnerabilities,security,low
+36,meeting,Access review prep notes a missing entry in the admin list,security,medium
+37,meeting,Retailers asked for a scenario copy feature on the roadmap,feature,medium
+38,slack,A user wished the export included last year's baseline,feature,low
+39,support,A ticket requests a small filter on the exception list,feature,low
+40,meeting,An enterprise prospect asked for multi-currency on the roadmap,feature,medium
+41,slack,The product forum thread clusters around bulk edit,feature,medium
+42,metrics,Feature adoption for alerts is steady,feature,low
+43,meeting,The workshop ranked exception workflows above new charts,feature,medium
+44,support,Several accounts asked for scheduled report delivery,feature,medium
+45,slack,A champion says the missing approval workflow is blocking one rollout,feature,high
