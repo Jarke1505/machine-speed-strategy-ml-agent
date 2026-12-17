@@ -1,5 +1,9 @@
 # Machine-speed strategy agent
 
+[🚀 Open Live Pitch Dashboard](https://jarke1505.github.io/machine-speed-strategy-ml-agent/outputs/pitch_dashboard.html)
+
+Opens the interactive 60-second pitch (English/Finnish toggle), metrics, guardrails, FinOps cap, and business slides (`PENDING_HUMAN_APPROVAL`).
+
 A small Python MVP for strategy as code. It is inspired by the RELEX talk "Leading at machine speed": keep strategy in a reviewable file, use ML to surface weak signals, and let an agent draft updates only inside explicit trust controls.
 
 The agent proposes. It does not approve.
