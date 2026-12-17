@@ -114,7 +114,7 @@ def _render(view: dict[str, Any]) -> str:
   --card: #fffcf8;
 }}
 * {{ box-sizing: border-box; }}
-html, body {{ min-height: 100%; }}
+html, body {{ height: auto; }}
 body {{
   margin: 0;
   background: var(--paper);
@@ -122,15 +122,15 @@ body {{
   font: 12.5px/1.35 "Segoe UI", "Helvetica Neue", sans-serif;
 }}
 .screen {{
-  height: 100vh;
+  height: auto;
   max-width: 1280px;
   margin: 0 auto;
-  padding: 10px 14px 8px;
+  padding: 16px 20px 8px;
   display: grid;
-  grid-template-rows: auto auto auto auto minmax(0, 1fr) auto;
+  grid-template-rows: auto auto auto auto auto auto;
+  align-items: start;
   gap: 7px;
 }}
-header, .thesis, .strip, .metrics, .board, .script, footer {{ min-height: 0; }}
 header {{ display: flex; justify-content: space-between; align-items: center; gap: 12px; }}
 .eyebrow {{
   margin: 0;
@@ -176,8 +176,18 @@ h1 {{ margin: 1px 0 0; font-size: 22px; letter-spacing: -0.03em; line-height: 1;
 .metric .k {{ color: var(--muted); font-size: 10px; text-transform: uppercase; letter-spacing: 0.04em; }}
 .metric .v {{ font-size: 18px; font-weight: 700; letter-spacing: -0.03em; line-height: 1.1; }}
 .metric p {{ margin: 2px 0 0; color: var(--muted); font-size: 11px; }}
-.board {{ grid-template-columns: 1.25fr 1fr 0.9fr 0.85fr; }}
-.panel {{ padding: 8px 10px; border-top: 3px solid var(--line); overflow: hidden; }}
+.board {{
+  grid-template-columns: 1.25fr 1fr 0.9fr 0.85fr;
+  align-items: start;
+  height: auto;
+}}
+.panel {{
+  height: auto;
+  align-self: start;
+  padding: 8px 10px;
+  border-top: 3px solid var(--line);
+  overflow: hidden;
+}}
 .panel.signal {{ border-top-color: var(--teal); }}
 .panel.trade {{ border-top-color: var(--rust); }}
 .panel.gov {{ border-top-color: var(--navy); }}
@@ -235,7 +245,7 @@ button {{
 .slides {{
   max-width: 1280px;
   margin: 0 auto;
-  padding: 4px 14px 22px;
+  padding: 8px 20px 22px;
 }}
 .slides-head {{
   display: flex;
@@ -282,7 +292,7 @@ button {{
 }}
 .slide h3 {{ margin: 2px 0 6px; font-size: 14px; letter-spacing: -0.02em; }}
 .slide li {{ font-size: 12.5px; }}
-footer {{ color: var(--muted); font-size: 10px; padding: 0 14px 16px; max-width: 1280px; margin: 0 auto; }}
+footer {{ color: var(--muted); font-size: 10px; padding: 0 20px 16px; max-width: 1280px; margin: 0 auto; }}
 @media (max-width: 1100px), (max-height: 680px) {{
   .screen {{ height: auto; display: block; }}
   .strip, .metrics, .board, .script {{ margin-top: 7px; }}
